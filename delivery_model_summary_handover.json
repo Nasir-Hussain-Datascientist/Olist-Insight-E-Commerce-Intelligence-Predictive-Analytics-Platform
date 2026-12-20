@@ -1,0 +1,7 @@
+{
+  "prediction_point": "handover",
+  "best_model": "Gradient Boosting (HistGB)",
+  "selection_rule": "highest validation PR-AUC",
+  "prior_late_rate_train": 0.07840227906700695,
+  "n_features": 101
+}

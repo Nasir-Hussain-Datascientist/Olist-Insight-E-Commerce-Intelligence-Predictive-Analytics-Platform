@@ -1,0 +1,7 @@
+{
+  "prediction_point": "purchase",
+  "best_model": "Gradient Boosting (HistGB)",
+  "selection_rule": "highest validation PR-AUC",
+  "prior_late_rate_train": 0.07841595323233971,
+  "n_features": 96
+}

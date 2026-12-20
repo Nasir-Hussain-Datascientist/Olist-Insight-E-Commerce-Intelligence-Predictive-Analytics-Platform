@@ -1,0 +1,11 @@
+validation,failures,status
+v01_item_revenue_reconciles_order_to_item,0.0,PASS
+v02_freight_reconciles,0.0,PASS
+v03_payments_reconcile,0.0,PASS
+v04_one_row_per_order,0.0,PASS
+v05_review_latest_unique,0.0,PASS
+v06_no_orphan_items,0.0,PASS
+v07_late_only_when_valid,0.0,PASS
+v08_delivery_days_nonnegative,0.0,PASS
+v09_item_count_matches,0.0,PASS
+v10_customer_dim_covers_orders,0.0,PASS

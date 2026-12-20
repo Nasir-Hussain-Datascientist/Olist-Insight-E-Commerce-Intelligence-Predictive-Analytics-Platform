@@ -1,0 +1,15 @@
+{
+  "customers": 94983,
+  "snapshot": "2018-09-04",
+  "repeat_customers": 2887,
+  "repeat_rate_pct": 3.04,
+  "one_time_pct": 96.96,
+  "median_gap_days_repeat": 29.0,
+  "p90_gap_days": 241.0,
+  "share_repeat_gaps_over_180d_pct": 16.2,
+  "inactive_180d_pct": 60.44,
+  "chosen_k_one_time": 3,
+  "chosen_k_silhouette": 0.380633656877812,
+  "all_customer_k2_silhouette": 0.7112511162289453,
+  "repeat_buyers_inactive_180d_pct": 57.67
+}

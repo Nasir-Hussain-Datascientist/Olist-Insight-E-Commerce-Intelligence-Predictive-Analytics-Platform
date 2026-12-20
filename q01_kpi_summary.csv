@@ -1,0 +1,2 @@
+valid_orders,customers,revenue,freight,avg_order_value,avg_freight_per_order,delivered_orders,late_delivery_rate,avg_review_score
+98199,94983,13494400.74,2241126.29,137.42,22.82,96478,0.0678,4.116

@@ -1,0 +1,6 @@
+lateness,orders,avg_review,low_review_pct
+1:on time,89258,4.291,9.26
+2:1-3d late,1851,3.291,32.14
+3:4-7d late,1747,2.104,67.66
+4:8-14d late,1446,1.671,80.15
+5:15d+ late,1335,1.724,78.35

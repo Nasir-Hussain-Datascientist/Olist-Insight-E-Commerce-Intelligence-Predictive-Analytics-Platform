@@ -1,0 +1,11 @@
+{
+  "picks": {
+    "orders": "Naive",
+    "revenue": "Naive"
+  },
+  "weeks": 85,
+  "first": "2017-01-02",
+  "last": "2018-08-13",
+  "init_weeks": 52,
+  "horizon": 8
+}

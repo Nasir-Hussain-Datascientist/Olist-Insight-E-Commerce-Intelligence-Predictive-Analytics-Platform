@@ -1,0 +1,217 @@
+layer,table,column,data_type,nullable,key,description
+warehouse,DimCustomers,customer_unique_id,TEXT,NO,PK,Stable person-level customer identifier; the true customer grain.
+warehouse,DimCustomers,zip_code_prefix,INTEGER,YES,,Zip prefix of the customer's latest order.
+warehouse,DimCustomers,city,TEXT,YES,,City of the customer's latest order (normalised).
+warehouse,DimCustomers,state,TEXT,NO,,State (UF).
+warehouse,DimCustomers,first_purchase_ts,TEXT,YES,,Customer's first purchase timestamp (any status).
+warehouse,DimCustomers,last_purchase_ts,TEXT,YES,,Customer's last purchase timestamp (any status).
+warehouse,DimCustomers,n_orders_all_status,INTEGER,NO,,Orders placed by the customer regardless of status.
+warehouse,DimDate,date_key,INTEGER,NO,PK,Surrogate date key YYYYMMDD (primary key).
+warehouse,DimDate,full_date,TEXT,NO,,Calendar date.
+warehouse,DimDate,year,INTEGER,NO,,Calendar year.
+warehouse,DimDate,quarter,INTEGER,NO,,Calendar quarter 1-4.
+warehouse,DimDate,month,INTEGER,NO,,Month number 1-12.
+warehouse,DimDate,month_name,TEXT,NO,,Month name.
+warehouse,DimDate,year_month,TEXT,NO,,YYYY-MM.
+warehouse,DimDate,year_quarter,TEXT,NO,,YYYY-Qn.
+warehouse,DimDate,week_start,TEXT,NO,,Monday of the week (YYYY-MM-DD); weekly forecasting grain.
+warehouse,DimDate,iso_week,INTEGER,NO,,ISO week number.
+warehouse,DimDate,day_of_week,INTEGER,NO,,Day of week 1=Monday..7=Sunday.
+warehouse,DimDate,day_name,TEXT,NO,,Day name.
+warehouse,DimDate,is_weekend,INTEGER,NO,,1 for Saturday/Sunday.
+warehouse,DimGeography,zip_code_prefix,INTEGER,NO,PK,5-digit zip-code prefix (primary key of DimGeography).
+warehouse,DimGeography,latitude,REAL,NO,,Median latitude of source geolocation points for the prefix (points outside Brazil excluded).
+warehouse,DimGeography,longitude,REAL,NO,,Median longitude for the prefix.
+warehouse,DimGeography,city,TEXT,YES,,"City name normalised (lower-case, accents removed)."
+warehouse,DimGeography,state,TEXT,NO,,State (UF) of the zip prefix (modal).
+warehouse,DimGeography,n_source_points,INTEGER,NO,,Number of raw geolocation rows aggregated into this zip prefix.
+warehouse,DimProducts,product_id,TEXT,NO,PK,Product identifier.
+warehouse,DimProducts,category_pt,TEXT,YES,,"Product category (Portuguese, source)."
+warehouse,DimProducts,category_en,TEXT,NO,,"Product category (English); 'unknown' if missing, Portuguese name if no translation exists."
+warehouse,DimProducts,name_length,REAL,YES,,Characters in product name (source field 'product_name_lenght').
+warehouse,DimProducts,description_length,REAL,YES,,Characters in product description (source field 'product_description_lenght').
+warehouse,DimProducts,photos_qty,REAL,YES,,Number of product photos.
+warehouse,DimProducts,weight_g,REAL,YES,,Product weight in grams (0 treated as unreliable).
+warehouse,DimProducts,length_cm,REAL,YES,,Product length (cm).
+warehouse,DimProducts,height_cm,REAL,YES,,Product height (cm).
+warehouse,DimProducts,width_cm,REAL,YES,,Product width (cm).
+warehouse,DimProducts,volume_cm3,REAL,YES,,length x height x width (cm3).
+warehouse,DimSellers,seller_id,TEXT,NO,PK,Seller identifier.
+warehouse,DimSellers,zip_code_prefix,INTEGER,YES,,5-digit zip-code prefix (primary key of DimGeography).
+warehouse,DimSellers,city,TEXT,YES,,Seller city (normalised).
+warehouse,DimSellers,state,TEXT,NO,,State (UF).
+warehouse,FactOrderItems,order_id,TEXT,NO,PK,Order identifier (source: orders.order_id). Primary key of FactOrders.
+warehouse,FactOrderItems,order_item_id,INTEGER,NO,PK,Sequence number of the item within the order (1..n).
+warehouse,FactOrderItems,product_id,TEXT,NO,,Product identifier.
+warehouse,FactOrderItems,seller_id,TEXT,NO,,Seller identifier.
+warehouse,FactOrderItems,purchase_date_key,INTEGER,NO,,Purchase date as integer YYYYMMDD; FK to DimDate.
+warehouse,FactOrderItems,shipping_limit_ts,TEXT,YES,,Seller's deadline to hand the item to the carrier.
+warehouse,FactOrderItems,price,REAL,NO,,Item price (BRL).
+warehouse,FactOrderItems,freight_value,REAL,NO,,Freight charged for the item (BRL).
+warehouse,FactOrders,order_id,TEXT,NO,PK,Order identifier (source: orders.order_id). Primary key of FactOrders.
+warehouse,FactOrders,customer_id,TEXT,NO,,Per-order customer key in source data (changes for each order of the same person).
+warehouse,FactOrders,customer_unique_id,TEXT,NO,,Stable person-level customer identifier; the true customer grain.
+warehouse,FactOrders,customer_zip_code_prefix,INTEGER,YES,,First 5 digits of customer zip code; links to DimGeography (NULL if no coordinates exist).
+warehouse,FactOrders,customer_state,TEXT,NO,,Brazilian state (UF) of the customer for that order.
+warehouse,FactOrders,purchase_date_key,INTEGER,NO,,Purchase date as integer YYYYMMDD; FK to DimDate.
+warehouse,FactOrders,estimated_delivery_date_key,INTEGER,YES,,Promised delivery date key (YYYYMMDD).
+warehouse,FactOrders,delivered_date_key,INTEGER,YES,,Actual customer delivery date key (YYYYMMDD); NULL if not delivered.
+warehouse,FactOrders,order_status,TEXT,NO,,"Order lifecycle status: delivered, shipped, canceled, unavailable, invoiced, processing, created, approved."
+warehouse,FactOrders,purchase_ts,TEXT,NO,,Order purchase timestamp (local platform time).
+warehouse,FactOrders,approved_ts,TEXT,YES,,Payment approval timestamp.
+warehouse,FactOrders,carrier_ts,TEXT,YES,,Timestamp the seller handed the order to the logistics carrier.
+warehouse,FactOrders,delivered_ts,TEXT,YES,,Timestamp the customer received the order.
+warehouse,FactOrders,estimated_delivery_ts,TEXT,YES,,Promised (estimated) delivery date shown to the customer at purchase.
+warehouse,FactOrders,item_count,INTEGER,NO,,Number of item lines in the order (0 for orders without items).
+warehouse,FactOrders,seller_count,INTEGER,NO,,Distinct sellers in the order.
+warehouse,FactOrders,product_count,INTEGER,NO,,Distinct products in the order.
+warehouse,FactOrders,items_revenue,REAL,NO,,"Order-level sum of item prices (BRL), excluding freight. Revenue measure when is_revenue_order=1."
+warehouse,FactOrders,freight_total,REAL,NO,,Order-level sum of freight charges (BRL).
+warehouse,FactOrders,order_total,REAL,NO,,items_revenue + freight_total (BRL).
+warehouse,FactOrders,payment_total,REAL,YES,,"Sum of all payment records of the order (BRL); can differ from order_total (vouchers, instalment interest)."
+warehouse,FactOrders,payment_count,INTEGER,YES,,Number of payment records for the order.
+warehouse,FactOrders,primary_payment_type,TEXT,YES,,Payment type of the largest payment record in the order.
+warehouse,FactOrders,max_installments,INTEGER,YES,,Maximum number of instalments across the order's payments.
+warehouse,FactOrders,review_score,INTEGER,YES,,Review score 1-5; at order level it is the most recent review (by answer timestamp).
+warehouse,FactOrders,review_count,INTEGER,NO,,Number of reviews linked to the order.
+warehouse,FactOrders,is_timestamp_anomaly,INTEGER,NO,,"1 if timestamps are out of logical order (e.g. carrier before purchase, delivery before carrier)."
+warehouse,FactOrders,is_delivered,INTEGER,NO,,1 if order_status = delivered.
+warehouse,FactOrders,has_valid_delivery,INTEGER,NO,,1 if delivered AND delivery timestamps are coherent; population for all delivery KPIs/models.
+warehouse,FactOrders,delivery_days,REAL,YES,,Days from purchase to customer delivery (valid deliveries only).
+warehouse,FactOrders,estimated_days,REAL,YES,,Days from purchase to the promised delivery date.
+warehouse,FactOrders,delay_days,REAL,YES,,Delivery date minus promised date in whole days (positive = late); valid deliveries only.
+warehouse,FactOrders,approval_hours,REAL,YES,,Hours from purchase to payment approval.
+warehouse,FactOrders,carrier_handover_days,REAL,YES,,Days from purchase to carrier handover.
+warehouse,FactOrders,is_late,INTEGER,YES,,1 if delivered date is after promised date (day level); NULL when delivery invalid/unknown.
+warehouse,FactPayments,order_id,TEXT,NO,PK,Order identifier (source: orders.order_id). Primary key of FactOrders.
+warehouse,FactPayments,payment_sequential,INTEGER,NO,PK,Sequence number of the payment within an order.
+warehouse,FactPayments,payment_type,TEXT,NO,,"Payment method: credit_card, boleto, voucher, debit_card, not_defined."
+warehouse,FactPayments,payment_installments,INTEGER,NO,,Number of instalments chosen for this payment.
+warehouse,FactPayments,payment_value,REAL,NO,,Payment amount (BRL).
+warehouse,FactPayments,purchase_date_key,INTEGER,NO,,Purchase date as integer YYYYMMDD; FK to DimDate.
+warehouse,FactReviews,review_id,TEXT,NO,PK,Review identifier (re-used across orders in the source; unique only together with order_id).
+warehouse,FactReviews,order_id,TEXT,NO,PK,Order identifier (source: orders.order_id). Primary key of FactOrders.
+warehouse,FactReviews,review_score,INTEGER,NO,,Review score 1-5 (this review).
+warehouse,FactReviews,comment_title,TEXT,YES,,"Review title text (Portuguese, free text; NULL for ~88%). Excluded from the Power BI export."
+warehouse,FactReviews,comment_message,TEXT,YES,,"Review message text (Portuguese, free text; NULL for ~59%). Excluded from the Power BI export."
+warehouse,FactReviews,has_comment,INTEGER,NO,,1 if the review has a text message.
+warehouse,FactReviews,comment_length,INTEGER,NO,,Character length of the review message.
+warehouse,FactReviews,creation_date_key,INTEGER,YES,,Review request creation date key.
+warehouse,FactReviews,creation_ts,TEXT,YES,,Timestamp the review survey was created/sent.
+warehouse,FactReviews,answer_ts,TEXT,YES,,Timestamp the customer answered the survey.
+warehouse,FactReviews,is_latest_for_order,INTEGER,NO,,1 for the most recent review of the order (used to keep one score per order).
+analytics,BI_CustomerSegments,customer_unique_id,str,,,Stable person-level customer identifier; the true customer grain.
+analytics,BI_CustomerSegments,recency_days,int64,,,Days between customer's last revenue order and snapshot date (day after last purchase in data).
+analytics,BI_CustomerSegments,frequency,int64,,,Number of revenue orders placed by the customer.
+analytics,BI_CustomerSegments,monetary,float64,,,Total item revenue of the customer (BRL).
+analytics,BI_CustomerSegments,tenure_days,int64,,,Days since customer's first revenue order.
+analytics,BI_CustomerSegments,R,int64,,,Recency quintile score 1(worst)-5(best).
+analytics,BI_CustomerSegments,F,int64,,,"Frequency score: 1, 2 or 3+ orders (frequency is degenerate: ~97% single-order)."
+analytics,BI_CustomerSegments,M,int64,,,Monetary quintile score 1-5.
+analytics,BI_CustomerSegments,cluster,int64,,,K-Means cluster id (0 = repeat buyers).
+analytics,BI_CustomerSegments,segment,str,,,Business-language segment label.
+analytics,BI_CustomerSegments,is_inactive_180d,int64,,,"1 if no purchase in the last 180 days before snapshot. INACTIVE, not 'churned' (insufficient history to define churn)."
+analytics,BI_DataQuality,check,str,,,Data quality check name.
+analytics,BI_DataQuality,table,str,,,Source table checked.
+analytics,BI_DataQuality,records_examined,int64,,,Records examined.
+analytics,BI_DataQuality,failures,int64,,,Records failing the check.
+analytics,BI_DataQuality,failure_pct,float64,,,Failures as % of examined.
+analytics,BI_DataQuality,severity,str,,,Severity (Critical/High/Medium/Low/Info/None).
+analytics,BI_DataQuality,resolution,str,,,Treatment applied.
+analytics,BI_DataQuality,remaining_limitations,str,,,Residual limitation after treatment.
+analytics,BI_DeliveryPredictions,order_id,str,,,Order identifier (source: orders.order_id). Primary key of FactOrders.
+analytics,BI_DeliveryPredictions,purchase_ts,str,,,Order purchase timestamp (local platform time).
+analytics,BI_DeliveryPredictions,customer_state,str,,,Brazilian state (UF) of the customer for that order.
+analytics,BI_DeliveryPredictions,seller_state,str,,,State of the (first-item) seller.
+analytics,BI_DeliveryPredictions,actual_late,float64,,,Observed late flag (outcome).
+analytics,BI_DeliveryPredictions,split,str,,,Chronological split the prediction belongs to (validation/test).
+analytics,BI_DeliveryPredictions,late_probability,float64,,,Model-estimated probability the order will be late.
+analytics,BI_DeliveryPredictions,predicted_late,int64,,,1 if late_probability >= validation-selected threshold.
+analytics,BI_DeliveryPredictions,risk_band,str,,,"Low (<0.33), Medium, High (>0.66) probability band."
+analytics,BI_DeliveryPredictions,prediction_point,str,,,purchase = at order placement; handover = when order handed to carrier.
+analytics,BI_Forecast,week,str,,,Week start (Monday).
+analytics,BI_Forecast,target,str,,,Forecast target: orders or revenue.
+analytics,BI_Forecast,value,float64,,,Weekly orders (count) or revenue (BRL) depending on `target`.
+analytics,BI_Forecast,series_type,str,,,"Actual, Backtest forecast (1w ahead) or Projection (unvalidated)."
+analytics,BI_Forecast,method,float64,,,Forecasting method.
+analytics,BI_Forecast,lo80,float64,,,Lower 80% empirical interval.
+analytics,BI_Forecast,hi80,float64,,,Upper 80% empirical interval.
+analytics,BI_Forecast,lo95,float64,,,Lower 95% empirical interval.
+analytics,BI_Forecast,hi95,float64,,,Upper 95% empirical interval.
+analytics,BI_ForecastMetrics,method,str,,,Forecasting method.
+analytics,BI_ForecastMetrics,h,int64,,,Forecast horizon in weeks.
+analytics,BI_ForecastMetrics,n,float64,,,Number of evaluation forecasts.
+analytics,BI_ForecastMetrics,MAE,float64,,,Mean absolute error.
+analytics,BI_ForecastMetrics,RMSE,float64,,,Root mean squared error.
+analytics,BI_ForecastMetrics,MAPE_pct,float64,,,Mean absolute percentage error (%).
+analytics,BI_ForecastMetrics,bias,float64,,,Mean (forecast - actual).
+analytics,BI_ForecastMetrics,bias_pct,float64,,,Sum of errors / sum of actuals (%).
+analytics,BI_ForecastMetrics,target,str,,,Forecast target: orders or revenue.
+analytics,BI_ModelMetrics,task,str,,,Modelling task.
+analytics,BI_ModelMetrics,model,str,,,Model name.
+analytics,BI_ModelMetrics,split,str,,,Chronological split the prediction belongs to (validation/test).
+analytics,BI_ModelMetrics,operating_point,str,,,Threshold rule used.
+analytics,BI_ModelMetrics,threshold,float64,,,Probability threshold.
+analytics,BI_ModelMetrics,precision,float64,,,Precision.
+analytics,BI_ModelMetrics,recall,float64,,,Recall.
+analytics,BI_ModelMetrics,f1,float64,,,F1-score.
+analytics,BI_ModelMetrics,roc_auc,float64,,,ROC-AUC.
+analytics,BI_ModelMetrics,pr_auc,float64,,,Average precision (PR-AUC).
+analytics,BI_ModelMetrics,base_rate,float64,,,Prevalence of the positive class in the split.
+analytics,BI_ModelMetrics,tn,int64,,,True negatives.
+analytics,BI_ModelMetrics,fp,int64,,,False positives.
+analytics,BI_ModelMetrics,fn,int64,,,False negatives.
+analytics,BI_ModelMetrics,tp,int64,,,True positives.
+analytics,BI_ModelMetrics,top_decile_capture,float64,,,Share of all positives found in the 10% highest-scored orders.
+analytics,BI_ModelMetrics,top_decile_precision,float64,,,Positive rate among the 10% highest-scored orders.
+analytics,BI_ReviewSentiment,order_id,str,,,Order identifier (source: orders.order_id). Primary key of FactOrders.
+analytics,BI_ReviewSentiment,review_score,int64,,,Review score 1-5; at order level it is the most recent review (by answer timestamp).
+analytics,BI_ReviewSentiment,creation_ts,str,,,Timestamp the review survey was created/sent.
+analytics,BI_ReviewSentiment,proxy,str,,,"Weak sentiment label from stars: negative (1-2), neutral (3), positive (4-5)."
+analytics,BI_ReviewSentiment,lex_score,int64,,,"Lexicon sentiment score (positive minus negative term hits, with negation handling)."
+analytics,BI_ReviewSentiment,lex_label,str,,,Lexicon polarity label.
+analytics,BI_ReviewSentiment,p_negative,float64,,,TF-IDF logistic-regression P(negative); in-sample for model_split=train/validation.
+analytics,BI_ReviewSentiment,model_split,str,,,Split used to train/evaluate the text classifier (train/validation/test/not_binary_labelled).
+analytics,BI_ReviewSentiment,theme_not_received_still_waiting,int64,,,1 if review text matches the 'not received still waiting' keyword theme.
+analytics,BI_ReviewSentiment,theme_late_slow_delivery,int64,,,1 if review text matches the 'late slow delivery' keyword theme.
+analytics,BI_ReviewSentiment,theme_wrong_different_item,int64,,,1 if review text matches the 'wrong different item' keyword theme.
+analytics,BI_ReviewSentiment,theme_defective_damaged,int64,,,1 if review text matches the 'defective damaged' keyword theme.
+analytics,BI_ReviewSentiment,theme_incomplete_partial_delivery,int64,,,1 if review text matches the 'incomplete partial delivery' keyword theme.
+analytics,BI_ReviewSentiment,theme_seller_customer_service,int64,,,1 if review text matches the 'seller customer service' keyword theme.
+analytics,BI_ReviewSentiment,theme_refund_cancellation_return,int64,,,1 if review text matches the 'refund cancellation return' keyword theme.
+analytics,BI_ReviewSentiment,theme_poor_quality_misdescribed,int64,,,1 if review text matches the 'poor quality misdescribed' keyword theme.
+analytics,BI_ReviewSentiment,theme_packaging,int64,,,1 if review text matches the 'packaging' keyword theme.
+analytics,BI_ReviewThemes,theme,str,,,Keyword-regex review theme.
+analytics,BI_ReviewThemes,pct_in_group,float64,,,"% of reviews in the focus group (1-2 star for complaints, 4-5 star for praise) mentioning the theme."
+analytics,BI_ReviewThemes,pct_in_other,float64,,,% in the opposite group.
+analytics,BI_ReviewThemes,reviews_in_group,int64,,,Number of reviews in the focus group mentioning the theme.
+analytics,BI_ReviewThemes,ratio,float64,,,pct_in_group / pct_in_other (lift).
+analytics,BI_ReviewThemes,kind,str,,,complaint or praise.
+analytics,BI_SegmentProfiles,cluster,int64,,,K-Means cluster id (0 = repeat buyers; 1..k = clusters of one-time buyers).
+analytics,BI_SegmentProfiles,customers,int64,,,Customer count.
+analytics,BI_SegmentProfiles,recency_days_median,float64,,,Median recency (days).
+analytics,BI_SegmentProfiles,frequency_mean,float64,,,Mean orders per customer.
+analytics,BI_SegmentProfiles,monetary_median,float64,,,Median customer spend.
+analytics,BI_SegmentProfiles,monetary_mean,float64,,,Mean customer spend.
+analytics,BI_SegmentProfiles,revenue,float64,,,Revenue (BRL).
+analytics,BI_SegmentProfiles,customer_pct,float64,,,% of customers.
+analytics,BI_SegmentProfiles,revenue_pct,float64,,,% of revenue.
+analytics,BI_SegmentProfiles,segment,str,,,Business-language segment label.
+analytics,BI_SegmentProfiles,strategy,str,,,Recommended action for the segment.
+analytics,BI_SellerPerformance,seller_id,str,,,Seller identifier.
+analytics,BI_SellerPerformance,seller_state,str,,,State of the (first-item) seller.
+analytics,BI_SellerPerformance,orders,int64,,,Order count.
+analytics,BI_SellerPerformance,revenue,float64,,,Revenue (BRL).
+analytics,BI_SellerPerformance,items,int64,,,Item count.
+analytics,BI_SellerPerformance,reviewed_orders,int64,,,Orders with a review score.
+analytics,BI_SellerPerformance,avg_review,float64,,,Average review score.
+analytics,BI_SellerPerformance,delivered_orders,int64,,,Orders with valid delivery.
+analytics,BI_SellerPerformance,late_rate,float64,,,Share of valid deliveries that were late.
+analytics,BI_SellerPerformance,avg_delivery_days,float64,,,Average delivery days.
+analytics,BI_SellerPerformance,avg_days_to_carrier,float64,,,Average days from purchase to carrier handover.
+analytics,BI_SentimentByScore,review_score,int64,,,Review score 1-5; at order level it is the most recent review (by answer timestamp).
+analytics,BI_SentimentByScore,reviews,int64,,,Number of reviews.
+analytics,BI_SentimentByScore,mean_lexicon_score,float64,,,Mean lexicon score.
+analytics,BI_SentimentByScore,pct_lexicon_negative,float64,,,% reviews labelled negative by lexicon.
+analytics,BI_SentimentByScore,pct_lexicon_positive,float64,,,% labelled positive by lexicon.
+analytics,BI_SentimentByScore,mean_model_p_negative,float64,,,Mean classifier P(negative).

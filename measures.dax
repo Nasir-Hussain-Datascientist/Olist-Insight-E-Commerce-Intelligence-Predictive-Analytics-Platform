@@ -1,0 +1,86 @@
+// ============================================================================
+//  OLIST ANALYTICS - DAX MEASURES  (table: _Measures; create an empty table "_Measures" and add these)
+//  Revenue definition: SUM of item price on orders that are not canceled/unavailable and have >=1 item (flag is_revenue_order = 1).
+//  GRAIN WARNING: order-level measures use FactOrders (1 row/order). Item-level measures use FactOrderItems. Never sum FactOrders[items_revenue]
+//  across rows after joining to items (fan-out). Payment measures use FactPayments.
+//  STATUS: syntax written by hand, NOT validated in Power BI Desktop (unavailable). Reference values in BI_Reference_Values.csv.
+// ============================================================================
+
+// ---------- Core volume & revenue
+Total Revenue = CALCULATE ( SUM ( FactOrders[items_revenue] ), FactOrders[is_revenue_order] = 1 )
+Total Freight = CALCULATE ( SUM ( FactOrders[freight_total] ), FactOrders[is_revenue_order] = 1 )
+Total GMV = [Total Revenue] + [Total Freight]
+Total Orders = CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[is_revenue_order] = 1 )
+Average Order Value = DIVIDE ( [Total Revenue], [Total Orders] )
+Average Freight per Order = DIVIDE ( [Total Freight], [Total Orders] )
+Freight % of Revenue = DIVIDE ( [Total Freight], [Total Revenue] )
+Items Sold = CALCULATE ( COUNTROWS ( FactOrderItems ), FactOrderItems[is_revenue_order] = 1 )
+Item Revenue = CALCULATE ( SUM ( FactOrderItems[price] ), FactOrderItems[is_revenue_order] = 1 )
+Unique Customers = CALCULATE ( DISTINCTCOUNT ( FactOrders[customer_unique_id] ), FactOrders[is_revenue_order] = 1 )
+Orders per Customer = DIVIDE ( [Total Orders], [Unique Customers] )
+Cancellation Rate = DIVIDE ( CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[order_status] = "canceled" ), COUNTROWS ( FactOrders ) )
+
+// ---------- Time intelligence (DimDate marked as date table on full_date; relationship on purchase_date_key)
+Revenue MoM % = VAR _prev = CALCULATE ( [Total Revenue], DATEADD ( DimDate[full_date], -1, MONTH ) ) RETURN DIVIDE ( [Total Revenue] - _prev, _prev )
+Revenue YoY % = VAR _prev = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DimDate[full_date] ) ) RETURN DIVIDE ( [Total Revenue] - _prev, _prev )
+Orders YoY % = VAR _prev = CALCULATE ( [Total Orders], SAMEPERIODLASTYEAR ( DimDate[full_date] ) ) RETURN DIVIDE ( [Total Orders] - _prev, _prev )
+Revenue YTD = TOTALYTD ( [Total Revenue], DimDate[full_date] )
+Revenue Rolling 3M = CALCULATE ( [Total Revenue], DATESINPERIOD ( DimDate[full_date], MAX ( DimDate[full_date] ), -3, MONTH ) )
+Revenue Share of Total = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+
+// ---------- Delivery & logistics (only orders with has_valid_delivery = 1)
+Delivered Orders = CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[order_status] = "delivered" )
+Valid Delivered Orders = CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[has_valid_delivery] = 1 )
+Late Deliveries = CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[is_late] = 1 )
+Late Delivery Rate = DIVIDE ( [Late Deliveries], [Valid Delivered Orders] )
+Avg Delivery Days = CALCULATE ( AVERAGE ( FactOrders[delivery_days] ), FactOrders[has_valid_delivery] = 1 )
+Avg Promised Days = CALCULATE ( AVERAGE ( FactOrders[estimated_days] ), FactOrders[has_valid_delivery] = 1 )
+Avg Days Late (late orders) = CALCULATE ( AVERAGE ( FactOrders[delay_days] ), FactOrders[is_late] = 1 )
+Avg Approval Hours = AVERAGE ( FactOrders[approval_hours] )
+Avg Days to Carrier = CALCULATE ( AVERAGE ( FactOrders[carrier_handover_days] ), FactOrders[has_valid_delivery] = 1 )
+Delivered Revenue by Delivery Date = CALCULATE ( [Total Revenue], USERELATIONSHIP ( FactOrders[delivered_date_key], DimDate[date_key] ) )
+
+// ---------- Customer experience
+Avg Review Score = CALCULATE ( AVERAGE ( FactOrders[review_score] ), FactOrders[is_revenue_order] = 1 )
+Reviewed Orders = CALCULATE ( COUNTROWS ( FactOrders ), NOT ISBLANK ( FactOrders[review_score] ), FactOrders[is_revenue_order] = 1 )
+Low Review Rate = DIVIDE ( CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[review_score] <= 2, FactOrders[is_revenue_order] = 1 ), [Reviewed Orders] )
+Five Star Rate = DIVIDE ( CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[review_score] = 5, FactOrders[is_revenue_order] = 1 ), [Reviewed Orders] )
+Reviews With Comment % = DIVIDE ( CALCULATE ( COUNTROWS ( FactReviews ), FactReviews[is_latest_for_order] = 1, FactReviews[has_comment] = 1 ), CALCULATE ( COUNTROWS ( FactReviews ), FactReviews[is_latest_for_order] = 1 ) )
+Negative Sentiment % (lexicon) = DIVIDE ( CALCULATE ( COUNTROWS ( BI_ReviewSentiment ), BI_ReviewSentiment[lex_label] = "negative" ), COUNTROWS ( BI_ReviewSentiment ) )
+Positive Sentiment % (lexicon) = DIVIDE ( CALCULATE ( COUNTROWS ( BI_ReviewSentiment ), BI_ReviewSentiment[lex_label] = "positive" ), COUNTROWS ( BI_ReviewSentiment ) )
+Theme Prevalence % = AVERAGE ( BI_ReviewThemes[pct_in_group] )
+
+// ---------- Customers (BI_CustomerSegments is at customer grain)
+Segment Customers = DISTINCTCOUNT ( BI_CustomerSegments[customer_unique_id] )
+Segment Revenue = SUM ( BI_CustomerSegments[monetary] )
+Segment Revenue Share = DIVIDE ( [Segment Revenue], CALCULATE ( [Segment Revenue], ALL ( BI_CustomerSegments[segment] ) ) )
+Repeat Customer Rate = DIVIDE ( CALCULATE ( DISTINCTCOUNT ( BI_CustomerSegments[customer_unique_id] ), BI_CustomerSegments[frequency] >= 2 ), [Segment Customers] )
+Avg Recency Days = AVERAGE ( BI_CustomerSegments[recency_days] )
+Inactive >180d % = DIVIDE ( CALCULATE ( [Segment Customers], BI_CustomerSegments[is_inactive_180d] = 1 ), [Segment Customers] )
+
+// ---------- Payments (FactPayments grain = payment record)
+Payment Value = CALCULATE ( SUM ( FactPayments[payment_value] ), FactPayments[is_revenue_order] = 1 )
+Payment Value Share = DIVIDE ( [Payment Value], CALCULATE ( [Payment Value], ALLSELECTED ( FactPayments[payment_type] ) ) )
+Avg Installments = CALCULATE ( AVERAGE ( FactPayments[payment_installments] ), FactPayments[payment_type] = "credit_card" )
+
+// ---------- Sellers (BI_SellerPerformance at seller grain)
+Seller Count = DISTINCTCOUNT ( FactOrderItems[seller_id] )
+Seller Late Rate = AVERAGEX ( VALUES ( BI_SellerPerformance[seller_id] ), BI_SellerPerformance[late_rate] )
+Revenue per Seller = DIVIDE ( [Item Revenue], [Seller Count] )
+
+// ---------- Predictive analytics
+Predicted High-Risk Orders = CALCULATE ( DISTINCTCOUNT ( BI_DeliveryPredictions[order_id] ), BI_DeliveryPredictions[risk_band] = "High" )
+Avg Late Probability = AVERAGE ( BI_DeliveryPredictions[late_probability] )
+Actual Late Rate (scored orders) = AVERAGE ( BI_DeliveryPredictions[actual_late] )
+Flagged Orders = CALCULATE ( COUNTROWS ( BI_DeliveryPredictions ), BI_DeliveryPredictions[predicted_late] = 1 )
+Realised Precision = DIVIDE ( CALCULATE ( COUNTROWS ( BI_DeliveryPredictions ), BI_DeliveryPredictions[predicted_late] = 1, BI_DeliveryPredictions[actual_late] = 1 ), [Flagged Orders] )
+Realised Recall = DIVIDE ( CALCULATE ( COUNTROWS ( BI_DeliveryPredictions ), BI_DeliveryPredictions[predicted_late] = 1, BI_DeliveryPredictions[actual_late] = 1 ), CALCULATE ( COUNTROWS ( BI_DeliveryPredictions ), BI_DeliveryPredictions[actual_late] = 1 ) )
+Forecast Actual = CALCULATE ( SUM ( BI_Forecast[value] ), BI_Forecast[series_type] = "Actual" )
+Forecast Backtest = CALCULATE ( SUM ( BI_Forecast[value] ), BI_Forecast[series_type] = "Backtest forecast (1w ahead)" )
+Forecast Projection = CALCULATE ( SUM ( BI_Forecast[value] ), BI_Forecast[series_type] = "Projection (unvalidated)" )
+Forecast Lower 95 = CALCULATE ( SUM ( BI_Forecast[lo95] ), BI_Forecast[series_type] = "Projection (unvalidated)" )
+Forecast Upper 95 = CALCULATE ( SUM ( BI_Forecast[hi95] ), BI_Forecast[series_type] = "Projection (unvalidated)" )
+Forecast Error % (backtest) = DIVIDE ( [Forecast Backtest] - [Forecast Actual], [Forecast Actual] )
+
+// ---------- Helper: dynamic title / disclaimer
+Data Coverage Note = "Data: Olist 2016-2018. Continuous trading Jan-2017 to Aug-2018. Historical only - not current market conditions."

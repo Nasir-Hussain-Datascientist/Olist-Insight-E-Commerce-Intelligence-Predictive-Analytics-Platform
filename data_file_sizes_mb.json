@@ -1,0 +1,22 @@
+{
+ "BI_CustomerSegments.csv": 9.27,
+ "BI_DataQuality.csv": 0.01,
+ "BI_DeliveryPredictions.csv": 6.12,
+ "BI_Forecast.csv": 0.01,
+ "BI_ForecastMetrics.csv": 0.0,
+ "BI_ModelMetrics.csv": 0.01,
+ "BI_ReviewSentiment.csv": 4.58,
+ "BI_ReviewThemes.csv": 0.0,
+ "BI_SegmentProfiles.csv": 0.0,
+ "BI_SellerPerformance.csv": 0.33,
+ "BI_SentimentByScore.csv": 0.0,
+ "DimCustomers.csv": 9.33,
+ "DimDate.csv": 0.1,
+ "DimGeography.csv": 1.17,
+ "DimProducts.csv": 3.49,
+ "DimSellers.csv": 0.17,
+ "FactOrderItems.csv": 16.49,
+ "FactOrders.csv": 39.18,
+ "FactPayments.csv": 6.78,
+ "FactReviews.csv": 12.25
+}

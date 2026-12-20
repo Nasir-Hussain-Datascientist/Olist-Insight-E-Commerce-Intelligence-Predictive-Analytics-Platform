@@ -1,0 +1,73 @@
+{
+  "reviews_total": 98673,
+  "reviews_with_text": 40596,
+  "text_share_pct": 41.14,
+  "proxy_counts": {
+    "positive": 26248,
+    "negative": 10823,
+    "neutral": 3525
+  },
+  "lexicon": {
+    "spearman_score_vs_stars": 0.667393354016417,
+    "binary_accuracy": 0.8541717245286072,
+    "binary_macro_f1": 0.8016576123689589,
+    "coverage_nonzero_pct": 72.07852990442409,
+    "n": 40596
+  },
+  "supervised": {
+    "validation_accuracy": 0.9449739255529581,
+    "validation_macro_f1": 0.9327989949621737,
+    "test_accuracy": 0.9428160402805251,
+    "test_macro_f1": 0.9258009179818096,
+    "test_report": {
+      "negative": {
+        "precision": 0.8344113842173351,
+        "recall": 0.9541420118343196,
+        "f1-score": 0.8902691511387164,
+        "support": 1352.0
+      },
+      "positive": {
+        "precision": 0.9845579078455791,
+        "recall": 0.9391779520076028,
+        "f1-score": 0.9613326848249028,
+        "support": 4209.0
+      },
+      "accuracy": 0.9428160402805251,
+      "macro avg": {
+        "precision": 0.9094846460314571,
+        "recall": 0.9466599819209611,
+        "f1-score": 0.9258009179818096,
+        "support": 5561.0
+      },
+      "weighted avg": {
+        "precision": 0.9480540236619096,
+        "recall": 0.9428160402805251,
+        "f1-score": 0.9440555948152419,
+        "support": 5561.0
+      }
+    },
+    "test_confusion": [
+      [
+        1290,
+        62
+      ],
+      [
+        256,
+        3953
+      ]
+    ],
+    "lexicon_on_same_test": {
+      "accuracy": 0.9010969250134868,
+      "macro_f1": 0.8506958139861833
+    },
+    "n_train": 25949,
+    "n_val": 5561,
+    "n_test": 5561,
+    "test_period": [
+      "2018-06-27",
+      "2018-08-31"
+    ],
+    "majority_class_test_accuracy": 0.7568782593058803
+  },
+  "monthly_theme_note": "Themes are keyword-regex counts; multiple themes can co-occur in one review."
+}

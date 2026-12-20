@@ -1,0 +1,309 @@
+{
+ "total": 60,
+ "passed": 60,
+ "failed": 0,
+ "errors": 0,
+ "seconds": 74.7,
+ "results": [
+  {
+   "test": "test_all_queries_execute_and_return_rows (test_data_and_sql.TestSQLSuite.test_all_queries_execute_and_return_rows)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_at_least_40_queries_in_5_files (test_data_and_sql.TestSQLSuite.test_at_least_40_queries_in_5_files)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_cohort_month0_is_100pct (test_data_and_sql.TestSQLSuite.test_cohort_month0_is_100pct)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_reconciliation_validations_pass (test_data_and_sql.TestSQLSuite.test_reconciliation_validations_pass)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_sql_monthly_revenue_sums_to_kpi (test_data_and_sql.TestSQLSuite.test_sql_monthly_revenue_sums_to_kpi)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_sql_uses_required_constructs (test_data_and_sql.TestSQLSuite.test_sql_uses_required_constructs)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_data_dictionary_covers_everything (test_data_and_sql.TestWarehouse.test_data_dictionary_covers_everything)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_dq_report_complete (test_data_and_sql.TestWarehouse.test_dq_report_complete)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_foreign_keys_clean (test_data_and_sql.TestWarehouse.test_foreign_keys_clean)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_independent_revenue_kpi (test_data_and_sql.TestWarehouse.test_independent_revenue_kpi)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_indexes_and_constraints_exist (test_data_and_sql.TestWarehouse.test_indexes_and_constraints_exist)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_late_flag_consistent_with_dates (test_data_and_sql.TestWarehouse.test_late_flag_consistent_with_dates)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_money_reconciles_to_raw_files (test_data_and_sql.TestWarehouse.test_money_reconciles_to_raw_files)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_no_invalid_money_or_time (test_data_and_sql.TestWarehouse.test_no_invalid_money_or_time)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_one_latest_review_per_order (test_data_and_sql.TestWarehouse.test_one_latest_review_per_order)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_primary_keys_unique (test_data_and_sql.TestWarehouse.test_primary_keys_unique)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_raw_files_untouched_manifest (test_data_and_sql.TestWarehouse.test_raw_files_untouched_manifest)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_row_counts_match_raw (test_data_and_sql.TestWarehouse.test_row_counts_match_raw)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_backtest_uses_only_post_initial_weeks (test_models_and_pipeline.TestForecastValidation.test_backtest_uses_only_post_initial_weeks)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_metrics_and_intervals (test_models_and_pipeline.TestForecastValidation.test_metrics_and_intervals)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_handover_model_beats_chance_out_of_time (test_models_and_pipeline.TestModelIntegrity.test_handover_model_beats_chance_out_of_time)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_handover_model_excludes_outcome_and_review (test_models_and_pipeline.TestModelIntegrity.test_handover_model_excludes_outcome_and_review)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_low_review_model_never_uses_review_fields (test_models_and_pipeline.TestModelIntegrity.test_low_review_model_never_uses_review_fields)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_metric_tables_valid (test_models_and_pipeline.TestModelIntegrity.test_metric_tables_valid)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_nlp_validation_reported_vs_baseline (test_models_and_pipeline.TestModelIntegrity.test_nlp_validation_reported_vs_baseline)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_predictions_are_out_of_sample_only (test_models_and_pipeline.TestModelIntegrity.test_predictions_are_out_of_sample_only)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_purchase_model_has_no_post_purchase_features (test_models_and_pipeline.TestModelIntegrity.test_purchase_model_has_no_post_purchase_features)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_purchase_model_limitation_is_recorded_honestly (test_models_and_pipeline.TestModelIntegrity.test_purchase_model_limitation_is_recorded_honestly)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_satisfaction_model_beats_delay_only_baseline (test_models_and_pipeline.TestModelIntegrity.test_satisfaction_model_beats_delay_only_baseline)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_segments_partition_customers (test_models_and_pipeline.TestModelIntegrity.test_segments_partition_customers)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_splits_chronological_and_disjoint (test_models_and_pipeline.TestModelIntegrity.test_splits_chronological_and_disjoint)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_bi_csv_totals_match_warehouse (test_models_and_pipeline.TestPipelineAndReproducibility.test_bi_csv_totals_match_warehouse)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_dax_measure_count_and_reference_values (test_models_and_pipeline.TestPipelineAndReproducibility.test_dax_measure_count_and_reference_values)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_expected_files_exist_and_nonempty (test_models_and_pipeline.TestPipelineAndReproducibility.test_expected_files_exist_and_nonempty)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_figures_and_bi_assets (test_models_and_pipeline.TestPipelineAndReproducibility.test_figures_and_bi_assets)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_no_secrets_in_repo (test_models_and_pipeline.TestPipelineAndReproducibility.test_no_secrets_in_repo)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_seeded_model_is_reproducible (test_models_and_pipeline.TestPipelineAndReproducibility.test_seeded_model_is_reproducible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_segmentation_is_reproducible (test_models_and_pipeline.TestPipelineAndReproducibility.test_segmentation_is_reproducible)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_warehouse_rebuild_is_deterministic (test_models_and_pipeline.TestPipelineAndReproducibility.test_warehouse_rebuild_is_deterministic)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_checker_arithmetic (test_unit.TestEtlHelpers.test_checker_arithmetic)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_dim_date (test_unit.TestEtlHelpers.test_dim_date)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_norm_text (test_unit.TestEtlHelpers.test_norm_text)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_sql_parser (test_unit.TestEtlHelpers.test_sql_parser)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_ets_tracks_linear_trend (test_unit.TestForecastMethods.test_ets_tracks_linear_trend)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_naive_snaive_drift (test_unit.TestForecastMethods.test_naive_snaive_drift)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_rolling_origin_never_uses_future (test_unit.TestForecastMethods.test_rolling_origin_never_uses_future)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_score_metrics (test_unit.TestForecastMethods.test_score_metrics)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_shapes_and_finite (test_unit.TestForecastMethods.test_shapes_and_finite)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_delivery_exactly_at_purchase_is_excluded (test_unit.TestLeakageSafeHistory.test_delivery_exactly_at_purchase_is_excluded)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_future_label_change_does_not_alter_earlier_feature (test_unit.TestLeakageSafeHistory.test_future_label_change_does_not_alter_earlier_feature)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_groups_are_independent (test_unit.TestLeakageSafeHistory.test_groups_are_independent)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_haversine_sao_paulo_rio (test_unit.TestLeakageSafeHistory.test_haversine_sao_paulo_rio)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_recent_window_mean (test_unit.TestLeakageSafeHistory.test_recent_window_mean)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_uses_only_deliveries_before_purchase (test_unit.TestLeakageSafeHistory.test_uses_only_deliveries_before_purchase)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_clean_accents_urls_repeats (test_unit.TestNLP.test_clean_accents_urls_repeats)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_lexicon_negation (test_unit.TestNLP.test_lexicon_negation)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_stopwords_removed (test_unit.TestNLP.test_stopwords_removed)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_best_threshold_in_range (test_unit.TestSplitsAndMetrics.test_best_threshold_in_range)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_chrono_split_is_ordered_and_disjoint (test_unit.TestSplitsAndMetrics.test_chrono_split_is_ordered_and_disjoint)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "test_metrics_known_confusion (test_unit.TestSplitsAndMetrics.test_metrics_known_confusion)",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

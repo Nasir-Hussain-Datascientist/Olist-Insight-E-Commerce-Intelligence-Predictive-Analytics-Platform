@@ -1,0 +1,16 @@
+# Core (versions used in the verified run: Python 3.12; see docs/reproducibility.md)
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+PyYAML>=6.0
+joblib>=1.3
+reportlab>=4.0
+# Optional (not used in the verified run because the environment had no network access)
+# xgboost>=2.0        # drop-in alternative to HistGradientBoostingClassifier
+# duckdb>=1.0         # alternative embedded warehouse
+# psycopg2-binary     # PostgreSQL deployment (see docs/deployment_guide.md)
+# jupyter, nbconvert  # to execute notebooks
+# streamlit           # optional app (not built)

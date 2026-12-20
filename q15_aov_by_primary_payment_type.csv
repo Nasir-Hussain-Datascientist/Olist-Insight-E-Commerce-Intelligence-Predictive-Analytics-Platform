@@ -1,0 +1,5 @@
+primary_payment_type,orders,avg_order_total,avg_max_installments
+credit_card,74112,166.61,3.55
+boleto,19535,144.69,1.0
+voucher,3037,114.93,1.15
+debit_card,1514,140.3,1.0

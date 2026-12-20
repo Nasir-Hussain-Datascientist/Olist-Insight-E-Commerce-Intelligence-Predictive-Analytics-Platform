@@ -1,0 +1,16 @@
+city,state,orders,revenue,avg_review
+sao paulo,SP,15293,1897854.23,4.2
+rio de janeiro,RJ,6796,985634.52,3.94
+belo horizonte,MG,2736,350592.23,4.13
+brasilia,DF,2107,299363.07,4.09
+curitiba,PR,1501,207813.78,4.24
+porto alegre,RS,1369,186788.31,4.02
+campinas,SP,1420,186686.95,4.12
+salvador,BA,1232,180548.73,3.73
+guarulhos,SP,1166,142509.79,4.13
+niteroi,RJ,845,117345.32,3.96
+sao bernardo do campo,SP,921,103930.01,4.3
+goiania,GO,679,99212.57,4.03
+santos,SP,704,98480.6,4.23
+fortaleza,CE,648,97331.21,3.84
+santo andre,SP,786,91362.17,4.29

@@ -1,0 +1,8 @@
+// Power Query (M) - FactOrders
+// Requires a text parameter named DataFolder, e.g. "C:\\path\\to\\olist\\dashboards\\powerbi\\data\\"  (trailing backslash)
+let
+    Source   = Csv.Document(File.Contents(DataFolder & "FactOrders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    Typed    = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", type number}, {"customer_state", type text}, {"purchase_date_key", Int64.Type}, {"estimated_delivery_date_key", Int64.Type}, {"delivered_date_key", type number}, {"order_status", type text}, {"purchase_ts", type datetime}, {"approved_ts", type datetime}, {"carrier_ts", type datetime}, {"delivered_ts", type datetime}, {"estimated_delivery_ts", type datetime}, {"item_count", Int64.Type}, {"seller_count", Int64.Type}, {"product_count", Int64.Type}, {"items_revenue", type number}, {"freight_total", type number}, {"order_total", type number}, {"payment_total", type number}, {"payment_count", type number}, {"primary_payment_type", type text}, {"max_installments", type number}, {"review_score", type number}, {"review_count", Int64.Type}, {"is_timestamp_anomaly", Int64.Type}, {"is_delivered", Int64.Type}, {"has_valid_delivery", Int64.Type}, {"delivery_days", type number}, {"estimated_days", type number}, {"delay_days", type number}, {"approval_hours", type number}, {"carrier_handover_days", type number}, {"is_late", type number}, {"is_revenue_order", Int64.Type}}, "en-US")
+in
+    Typed

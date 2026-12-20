@@ -1,0 +1,5 @@
+cluster,customers,recency_days_median,frequency_mean,monetary_median,monetary_mean,revenue,customer_pct,revenue_pct,segment,strategy
+2,37809,269.0,1.0,152.0,239.14592187045412,9041868.16,39.80607055999494,67.00459200976715,Inactive high-spend one-time buyers (C2),"Priority win-back: personalised offers on previously bought categories, test with a holdout group to measure incremental effect."
+3,17631,45.0,1.0,84.0,116.38583120639782,2051998.59,18.56226903761726,15.206296519099817,Active mid-spend one-time buyers (C3),"Second-purchase nudge within 30-60 days (category-relevant recommendations, free-shipping threshold); request review."
+1,36656,276.0,1.0,44.99,45.01488323876037,1650065.56,38.59216912500131,12.22777944565473,Inactive low-spend one-time buyers (C1),Low-cost reactivation only; deprioritise paid media; monitor but do not discount heavily.
+0,2887,206.0,2.1139591271215794,181.98,259.9474991340492,750468.43,3.0394912773864795,5.561332025478294,Repeat buyers,"Loyalty programme, early access and replenishment reminders; split inactive repeat buyers into a win-back track. Protect service quality (they are the most valuable relationship)."

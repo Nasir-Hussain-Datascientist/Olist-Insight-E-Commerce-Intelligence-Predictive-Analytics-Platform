@@ -1,0 +1,17 @@
+stage,status,seconds
+ingest,OK,2.7
+quality,OK,3.9
+etl,OK,16.6
+sql,OK,11.0
+eda,OK,2.4
+customer,OK,35.9
+delivery_models,OK,145.5
+satisfaction_model,OK,43.7
+forecast,OK,4.4
+nlp,OK,3.6
+powerbi,OK,5.8
+dictionary,OK,0.0
+notebooks,OK,0.2
+docs,OK,0.2
+tests,OK,75.0
+final_report,OK,0.1

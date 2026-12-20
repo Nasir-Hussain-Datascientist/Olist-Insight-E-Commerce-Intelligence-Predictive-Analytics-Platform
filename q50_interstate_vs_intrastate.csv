@@ -1,0 +1,3 @@
+route,orders,avg_delivery_days,late_pct,avg_freight,avg_review
+different state,61643,15.16,8.06,26.9,4.095
+same state,34639,7.95,4.51,15.45,4.263
